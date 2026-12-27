@@ -1,0 +1,33 @@
+{{ define "title" }}{{ site.Title }}｜{{ .Title }}{{ end }}
+{{ define "meta_tags" }}
+<meta name="description" content="{{ .Summary | plainify }}">
+<link rel="preload" href="images/hero.webp" as="image">
+{{ end }}
+{{ define "main" }}
+<main>
+<section class="hero-image hero-image-fullscreen">
+  <div class="hero-text">
+    <h1>{{ .Title }}</h1>
+    <strong>{{ .Params.subtitle }}</strong>
+    <p>{{ .Params.intro }}</p>
+    <a class="button" href="#work">查看工程實績 <span aria-hidden="true">↗</span></a>
+  </div>
+</section>
+<section id="services">
+  <h2>服務項目</h2>
+  {{ range $i, $name := .Params.services }}
+    <figure><img src="images/service{{ add $i 1 }}.webp" alt=""><figcaption>{{ $name }}</figcaption></figure>
+  {{ end }}
+</section>
+<section id="about">
+  <img src="images/planning.webp" alt="對照施工圖量測石材" loading="lazy">
+  <div><h2>關於新建元</h2>{{ .Content }}</div>
+</section>
+<section id="work">
+  <h2>精選工程實績</h2>
+  {{ $cases := where site.RegularPages "Section" "work" }}
+  {{ partial "gallery.html" (first 3 (where $cases "Params.featured" true)) }}
+  <div class="more"><a class="button" href="work/index.html">看更多 <span aria-hidden="true">↗</span></a></div>
+</section>
+</main>
+{{ end }}

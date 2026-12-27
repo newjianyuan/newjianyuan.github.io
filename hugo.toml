@@ -1,0 +1,6 @@
+baseURL = "https://newjianyuan.github.io/"
+relativeURLs = true
+theme = "hero"
+title = "新建元國際股份有限公司"
+defaultContentLanguage = "zh-tw"
+disableKinds = ["taxonomy","term","RSS","sitemap","404"]

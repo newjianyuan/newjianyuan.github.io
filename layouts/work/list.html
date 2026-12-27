@@ -1,0 +1,17 @@
+{{ define "main" }}
+<main class="portfolio">
+  <div class="banner">
+    <div><a href="../index.html#work">← 回首頁精選</a><h1>{{ .Title }}</h1></div>
+  </div>
+  <section aria-label="作品列表">
+    <div class="filters" role="group" aria-label="工程類別">
+      <button data-filter="" aria-pressed="true">全部</button>
+      {{ range slice "建築" "景觀" "室內" }}
+        <button data-filter="{{ . }}" aria-pressed="false">{{ . }}</button>
+      {{ end }}
+      <output aria-live="polite">{{ len .RegularPages }} 件作品</output>
+    </div>
+    {{ partial "gallery.html" .RegularPages.ByWeight }}
+  </section>
+</main>
+{{ end }}

@@ -1,0 +1,4 @@
+{{ $home := cond .IsHome "" "../index.html" }}
+<header><a href="{{ $home }}#top">{{ strings.TrimSuffix "股份有限公司" site.Title }}</a>
+<button id="toggle" aria-controls="nav" aria-expanded="false" aria-label="導覽選單"><span></span></button>
+<nav id="nav"><a href="{{ $home }}#about">公司介紹</a><a href="{{ $home }}#services">服務項目</a><a href="{{ $home }}#work">工程實績</a><a href="#contact">聯絡我們</a></nav></header>

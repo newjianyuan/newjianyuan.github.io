@@ -1,0 +1,13 @@
+<div class="gallery">
+  {{ range . }}
+    <figure data-category="{{ .Params.category }}">
+      <button aria-label="放大{{ .Title }}" data-photo>
+        <img loading="lazy" src="{{ .Params.image | relURL }}" alt="{{ .Params.alt }}">
+        <span aria-hidden="true">＋</span>
+      </button>
+      <figcaption>{{ .Title }}{{ if .Params.sample }} <small>草稿示意圖</small>{{ end }}</figcaption>
+      {{ with .Description }}<p>{{ . }}</p>{{ end }}
+    </figure>
+  {{ end }}
+</div>
+<dialog aria-label="工程圖片"><button aria-label="關閉">×</button><img alt=""><p></p></dialog>
