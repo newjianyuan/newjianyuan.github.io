@@ -4,6 +4,7 @@ subtitle = "Architecture · Landscape · Interiors"
 intro = "Stone selection, shop drawings and installation"
 services = ["Building façades", "Landscapes", "Interiors"]
 phone = "+886 2 8913 1698"
+fax = "+886 2 8913 1369"
 email = "newjy168@gmail.com"
 address = "4F., No. 506, Zhongzheng Rd., Xindian Dist., New Taipei City 231, Taiwan"
 +++

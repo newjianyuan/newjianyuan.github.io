@@ -115,6 +115,7 @@ footer,.end{padding:5% 6%;background:#28231e;color:$paper;gap:1em;flex-wrap:wrap
 
 nav{margin-left:auto}
 .language{
+  .short{display:none}
   display:inline-flex;align-items:center;gap:.45em;margin-left:3vw;
   background:$gold;padding:.62em .95em;border-radius:3px;
   font:600 clamp(15px,1.12vw,20px)/1.35 system-ui,sans-serif;letter-spacing:.01em;
@@ -138,7 +139,10 @@ html[lang=en]{
 }
 @media(max-width:700px){
   #toggle{order:1;margin-left:12px}
-  .language{margin-left:auto;font-size:14px;padding:.68em .8em}
+  .language{margin-left:auto;font-size:15px;padding:0;justify-content:center;gap:6px;min-width:64px;height:44px;
+    .full{display:none}
+    .short{display:inline}
+  }
   html[lang=en]{
     .hero-text strong{font-size:clamp(14px,4.1vw,24px)}
     .hero-text p{max-width:18em}
@@ -149,7 +153,6 @@ html[lang=en]{
   }
 }
 @media(max-width:360px){
-  .language svg{display:none}
   header,html[lang=en] header{font-size:20px}
   html[lang=en] .filters button{font-size:13px}
 }
@@ -187,7 +190,7 @@ footer{
   .location strong{font:700 clamp(19px,1.5vw,26px)/1.6 JY,serif}
   .location[lang=en] strong{font:500 clamp(17px,1.32vw,24px)/1.6 'Libre Baskerville',Georgia,serif;letter-spacing:0}
   .location p{font:400 clamp(15px,1.14vw,21px)/1.65 system-ui;color:#efe6da;letter-spacing:.01em;margin-top:4px;text-wrap:pretty}
-  .channels a{display:flex;align-items:center;gap:12px;min-height:44px;font:400 clamp(16px,1.28vw,23px)/1.45 system-ui;letter-spacing:0}
+  .channels > *{display:flex;align-items:center;gap:12px;min-height:44px;font:400 clamp(16px,1.28vw,23px)/1.45 system-ui;letter-spacing:0}
   .channels{margin-top:-6px}
 }
 @media(max-width:960px){
@@ -199,6 +202,6 @@ footer{
   footer .location[lang=en] strong{font-size:16px}
 }
 @media(max-width:360px){
-  footer .channels a{gap:12px;padding-left:0;font-size:15px}
+  footer .channels > *{gap:12px;padding-left:0;font-size:15px}
   footer .location strong{font-size:17px}
 }

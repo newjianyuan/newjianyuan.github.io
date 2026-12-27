@@ -4,6 +4,7 @@ subtitle = "建築・景觀・室內"
 intro = "從選材、圖面規劃到現場施工"
 services = ["建築石材","景觀石材","室內石材"]
 phone = "02 8913 1698"
+fax = "02 8913 1369"
 email = "newjy168@gmail.com"
 address = "新北市新店區中正路 506 號 4 樓"
 +++

@@ -3,9 +3,10 @@
 <button id="toggle" aria-controls="nav" aria-expanded="false" aria-label="{{ i18n "menu" }}"><span></span></button>
 <nav id="nav"><a href="{{ $home }}#about">{{ i18n "company" }}</a><a href="{{ $home }}#services">{{ i18n "services" }}</a><a href="{{ $home }}#work">{{ i18n "projects" }}</a><a href="#contact">{{ i18n "contact" }}</a></nav>
 {{ range .Translations }}
-<a class="language" href="{{ .RelPermalink }}index.html" lang="{{ .Lang }}" hreflang="{{ .Lang }}">
+<a class="language" href="{{ .RelPermalink }}index.html" lang="{{ .Lang }}" hreflang="{{ .Lang }}" aria-label="{{ .Language.LanguageName }}">
   <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/></svg>
-  {{ .Language.LanguageName }}
+  <span class="full">{{ .Language.LanguageName }}</span>
+  <span class="short">{{ if eq .Lang "en" }}EN{{ else }}中{{ end }}</span>
 </a>
 {{ end }}
 </header>
