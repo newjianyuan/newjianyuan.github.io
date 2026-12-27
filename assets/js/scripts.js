@@ -37,6 +37,16 @@ for (const filter of filters) {
       item.hidden = !!category && item.dataset.category !== category
       if (!item.hidden) visible++
     }
-    document.querySelector('output').textContent = visible + ' 件作品'
+    const output = document.querySelector('output')
+    output.textContent = visible + ' ' + (visible === 1 ? output.dataset.singular : output.dataset.many)
   }
+}
+
+const language = document.querySelector('.language')
+if (language) {
+  const syncSection = () => {
+    language.hash = location.hash
+  }
+  syncSection()
+  window.addEventListener('hashchange', syncSection)
 }

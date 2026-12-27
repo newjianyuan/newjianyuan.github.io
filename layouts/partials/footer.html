@@ -1,7 +1,27 @@
 <footer id="contact">
-<h2>聯絡我們</h2>
-<div><strong>{{ site.Title }}</strong>
-<a href="https://www.google.com/maps/search/?api=1&query={{ site.Home.Params.address }}">{{ site.Home.Params.address }} ↗</a></div>
-<div><a href="tel:+886289131698">{{ site.Home.Params.phone }}</a>
-<a href="mailto:{{ site.Home.Params.email }}">{{ site.Home.Params.email }}</a></div>
+  <h2>{{ i18n "contact" }}</h2>
+  <div class="office">
+    <div>
+      {{ range site.Sites }}
+      <div class="location" lang="{{ .Language.Lang }}">
+        <strong>{{ .Title }}</strong>
+        <p>{{ .Home.Params.address }}</p>
+      </div>
+      {{ end }}
+    </div>
+    <a class="map" href="https://www.google.com/maps/search/?api=1&query={{ site.Sites.Default.Home.Params.address }}" target="_blank" rel="noopener" aria-label="{{ i18n "map" }}" title="{{ i18n "map" }}">
+      <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+      <span lang="en">Google Map</span>
+    </a>
+  </div>
+  <div class="channels">
+    <a href="tel:+886289131698">
+      <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6.8 3H4a1.6 1.6 0 0 0-1.6 1.8C3.4 13.7 10.3 20.6 19.2 21.6A1.6 1.6 0 0 0 21 20v-2.8c0-.8-.5-1.5-1.3-1.7l-3.5-.9c-.6-.2-1.2 0-1.7.4l-1.6 1.5a16.4 16.4 0 0 1-5.4-5.4L9 9.5c.4-.5.6-1.1.4-1.7l-.9-3.5C8.3 3.5 7.6 3 6.8 3Z"/></svg>
+      {{ site.Home.Params.phone }}
+    </a>
+    <a href="mailto:{{ site.Home.Params.email }}">
+      <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="4.5" width="20" height="15" rx="2"/><path d="m3 6 9 7 9-7"/></svg>
+      {{ site.Home.Params.email }}
+    </a>
+  </div>
 </footer>

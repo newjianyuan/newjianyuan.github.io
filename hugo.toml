@@ -4,3 +4,14 @@ theme = "hero"
 title = "新建元國際股份有限公司"
 defaultContentLanguage = "zh-tw"
 disableKinds = ["taxonomy","term","RSS","sitemap","404"]
+
+[languages.zh-tw]
+weight = 1
+languageCode = "zh-TW"
+languageName = "中文"
+
+[languages.en]
+weight = 2
+languageCode = "en"
+languageName = "English"
+title = "New Jian Yuan Int'l., Ltd."

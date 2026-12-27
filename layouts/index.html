@@ -1,7 +1,7 @@
 {{ define "title" }}{{ site.Title }}｜{{ .Title }}{{ end }}
 {{ define "meta_tags" }}
 <meta name="description" content="{{ .Summary | plainify }}">
-<link rel="preload" href="images/hero.webp" as="image">
+<link rel="preload" href="{{ "images/hero.webp" | relURL }}" as="image">
 {{ end }}
 {{ define "main" }}
 <main>
@@ -10,24 +10,24 @@
     <h1>{{ .Title }}</h1>
     <strong>{{ .Params.subtitle }}</strong>
     <p>{{ .Params.intro }}</p>
-    <a class="button" href="#work">查看工程實績 <span aria-hidden="true">↗</span></a>
+    <a class="button" href="#work">{{ i18n "view" }} {{ partial "arrow.html" . }}</a>
   </div>
 </section>
 <section id="services">
-  <h2>服務項目</h2>
+  <h2>{{ i18n "services" }}</h2>
   {{ range $i, $name := .Params.services }}
-    <figure><img src="images/service{{ add $i 1 }}.webp" alt=""><figcaption>{{ $name }}</figcaption></figure>
+    <figure><img src="{{ printf "images/service%d.webp" (add $i 1) | relURL }}" alt=""><figcaption>{{ $name }}</figcaption></figure>
   {{ end }}
 </section>
 <section id="about">
-  <img src="images/planning.webp" alt="對照施工圖量測石材" loading="lazy">
-  <div><h2>關於新建元</h2>{{ .Content }}</div>
+  <img src="{{ "images/planning.webp" | relURL }}" alt="{{ i18n "planning" }}" loading="lazy">
+  <div><h2>{{ i18n "about" }}</h2>{{ .Content }}</div>
 </section>
 <section id="work">
-  <h2>精選工程實績</h2>
-  {{ $cases := where site.RegularPages "Section" "work" }}
+  <h2>{{ i18n "featured" }}</h2>
+  {{ $cases := where site.Sites.Default.RegularPages "Section" "work" }}
   {{ partial "gallery.html" (first 3 (where $cases "Params.featured" true)) }}
-  <div class="more"><a class="button" href="work/index.html">看更多 <span aria-hidden="true">↗</span></a></div>
+  <div class="more"><a class="button" href="work/index.html">{{ i18n "more" }} {{ partial "arrow.html" . }}</a></div>
 </section>
 </main>
 {{ end }}

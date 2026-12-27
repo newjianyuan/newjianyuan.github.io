@@ -1,13 +1,16 @@
 <div class="gallery">
+  {{ $english := eq site.Language.Lang "en" }}
+  {{ $categories := dict "建築" "building" "景觀" "landscape" "室內" "interior" }}
   {{ range . }}
-    <figure data-category="{{ .Params.category }}">
-      <button aria-label="放大{{ .Title }}" data-photo>
-        <img loading="lazy" src="{{ .Params.image | relURL }}" alt="{{ .Params.alt }}">
+    {{ $name := cond $english .Params.englishtitle .Title }}
+    <figure data-category="{{ index $categories .Params.category }}">
+      <button aria-label="{{ i18n "zoom" }} {{ $name }}" data-photo>
+        <img loading="lazy" src="{{ .Params.image | relURL }}" alt="{{ cond $english .Params.englishalt .Params.alt }}">
         <span aria-hidden="true">＋</span>
       </button>
-      <figcaption>{{ .Title }}{{ if .Params.sample }} <small>草稿示意圖</small>{{ end }}</figcaption>
-      {{ with .Description }}<p>{{ . }}</p>{{ end }}
+      <figcaption>{{ $name }}{{ if .Params.sample }} <small>{{ i18n "sample" }}</small>{{ end }}</figcaption>
+      {{ with cond $english .Params.englishdescription .Description }}<p>{{ . }}</p>{{ end }}
     </figure>
   {{ end }}
 </div>
-<dialog aria-label="工程圖片"><button aria-label="關閉">×</button><img alt=""><p></p></dialog>
+<dialog aria-label="{{ i18n "photo" }}"><button aria-label="{{ i18n "close" }}">×</button><img alt=""><p></p></dialog>

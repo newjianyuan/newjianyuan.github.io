@@ -1,17 +1,18 @@
 {{ define "main" }}
+{{ $cases := (site.Sites.Default.GetPage "/work").RegularPages.ByWeight }}
 <main class="portfolio">
   <div class="banner">
-    <div><a href="../index.html#work">← 回首頁精選</a><h1>{{ .Title }}</h1></div>
+    <div><a href="../index.html#work">← {{ i18n "back" }}</a><h1>{{ .Title }}</h1></div>
   </div>
-  <section aria-label="作品列表">
-    <div class="filters" role="group" aria-label="工程類別">
-      <button data-filter="" aria-pressed="true">全部</button>
-      {{ range slice "建築" "景觀" "室內" }}
-        <button data-filter="{{ . }}" aria-pressed="false">{{ . }}</button>
+  <section aria-label="{{ i18n "list" }}">
+    <div class="filters" role="group" aria-label="{{ i18n "category" }}">
+      <button data-filter="" aria-pressed="true">{{ i18n "all" }}</button>
+      {{ range slice "building" "landscape" "interior" }}
+        <button data-filter="{{ . }}" aria-pressed="false">{{ i18n . }}</button>
       {{ end }}
-      <output aria-live="polite">{{ len .RegularPages }} 件作品</output>
+      <output aria-live="polite" data-singular="{{ i18n "single" }}" data-many="{{ i18n "count" }}">{{ len $cases }} {{ i18n "count" }}</output>
     </div>
-    {{ partial "gallery.html" .RegularPages.ByWeight }}
+    {{ partial "gallery.html" $cases }}
   </section>
 </main>
 {{ end }}
